@@ -172,8 +172,8 @@ function cenaChuva(p) {
 // Encerramento em palhetas de relógio antigo: cada folha resume o aparelho numa frase, com um filme ao lado. A primeira folha é a chuva; a última, o muro.
 const FOLHAS = [null,
   { h: 'a noite.', cor: '#34513F', u: 'Até onze horas de uso com uma carga.', fx: .46 },
-  { h: 'a chuva.', cor: '#1F1812', u: 'Certificação IP68 contra água e poeira.', fx: .5 }, { h: 'a rua.', cor: '#97402B', u: 'Bando One, a partir de R$ 4.290.', fx: .52 }, null];
-const [PC, PB, PF, PV] = ['cima', 'baixo', 'frente', 'verso'].map(n => $('.pa-' + n)), VIRA = [[0, .16], [.31, .46], [.61, .76], [.88, 1]]; let impressa = [], folhaV = -1;
+  { h: 'a rua.', cor: '#97402B', u: 'Bando One, a partir de R$ 4.290.', fx: .52 }, null];
+const [PC, PB, PF, PV] = ['cima', 'baixo', 'frente', 'verso'].map(n => $('.pa-' + n)), VIRA = [[0, .21], [.41, .62], [.82, 1]]; let impressa = [], folhaV = -1;
 function medePalhetas() { const k = Math.min(dpr, 1.5); for (const c of [PC, PB, PF, PV]) { c.width = Math.round(W * k); c.height = Math.round(H * k / 2); c._k = null; } impressa = []; }
 function imprime(i) {                                                        // o lado de papel da folha, desenhado uma vez por tamanho de tela
   if (impressa[i]) return impressa[i]; const f = FOLHAS[i], k = Math.min(dpr, 1.5), [x, y0, w, h] = retrato ? [0, H * .36, W, H * .64] : [0, 0, W * .43, H], c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext('2d'); g.scale(k, k); g.fillStyle = f.cor; g.fillRect(0, 0, w, h);
@@ -185,19 +185,19 @@ function imprime(i) {                                                        // 
   return impressa[i] = c;
 }
 function folha(g, i) {                                                       // desenha a folha inteira, em pontos de tela
-  if (i <= 0 || i >= 4) { const c = cam(sec, i <= 0 ? 'chuva' : 'muro')[0]; g.fillStyle = '#16110D'; g.fillRect(0, 0, W, H); if (c.width) g.drawImage(c, 0, 0, W, H); return; }
+  if (i <= 0 || i >= 3) { const c = cam(sec, i <= 0 ? 'chuva' : 'muro')[0]; g.fillStyle = '#16110D'; g.fillRect(0, 0, W, H); if (c.width) g.drawImage(c, 0, 0, W, H); return; }
   const f = FOLHAS[i], v = sec.noite.videos[i - 1], [x, y0, w, h] = retrato ? [0, 0, W, H * .36] : [W * .43, 0, W * .57, H], vw = v.videoWidth, vh = v.videoHeight;
   g.fillStyle = '#2A2019'; g.fillRect(x, y0, w, h); if (vw && v.readyState > 1) { const s = Math.max(w / vw, h / vh), sx = lim(f.fx * vw - w / s / 2, 0, vw - w / s); g.drawImage(v, sx, (vh - h / s) / 2, w / s, h / s, x, y0, w, h); }
   const c = imprime(i); retrato ? g.drawImage(c, 0, H * .36, W, H * .64) : g.drawImage(c, 0, 0, W * .43, H);
 }
 function metade(c, i, baixo, sombra) {
-  const v = i > 0 && i < 4 ? sec.noite.videos[i - 1].currentTime.toFixed(3) + sec.noite.videos[i - 1].readyState : i <= 0 ? cam(sec, 'chuva')[0]._k : cam(sec, 'muro')[0]._k, k = i + '|' + v + '|' + sombra.toFixed(2); if (c._k === k) return; c._k = k;
+  const v = i > 0 && i < 3 ? sec.noite.videos[i - 1].currentTime.toFixed(3) + sec.noite.videos[i - 1].readyState : i <= 0 ? cam(sec, 'chuva')[0]._k : cam(sec, 'muro')[0]._k, k = i + '|' + v + '|' + sombra.toFixed(2); if (c._k === k) return; c._k = k;
   const g = c.getContext('2d'), e = c.width / W; g.setTransform(e, 0, 0, e, 0, baixo ? -c.height : 0); folha(g, i); if (sombra > .004) { g.fillStyle = `rgba(10,6,3,${sombra})`; g.fillRect(0, 0, W, H); }
 }
 function cenaNoite(p) {
-  let i = 0; while (i < 4 && p >= VIRA[i][1]) i++; const q = i < 4 ? tr(p, ...VIRA[i]) : 0, a = 180 * (q * q * (2.2 - 1.2 * q)); folhaV = a > 70 ? i + 1 : i;   // cai devagar e ganha velocidade
-  if (i === 0) cenaChuva(1); if (i >= 3) { const t = sec.muro.fundo.style.transform; cenaMuro(0); est(sec.muro.fundo, 'transform', t || 'none'); }
-  const vira = q > 0 && i < 4, s = Math.sin(a * PI / 180); metade(PC, vira ? i + 1 : i, false, vira ? .5 * (1 - lim(a / 90)) : 0); metade(PB, i, true, vira ? .5 * lim((a - 40) / 140) : 0);
+  let i = 0; while (i < 3 && p >= VIRA[i][1]) i++; const q = i < 3 ? tr(p, ...VIRA[i]) : 0, a = 180 * (q * q * (2.2 - 1.2 * q)); folhaV = a > 70 ? i + 1 : i;   // cai devagar e ganha velocidade
+  if (i === 0) cenaChuva(1); if (i >= 2) { const t = sec.muro.fundo.style.transform; cenaMuro(0); est(sec.muro.fundo, 'transform', t || 'none'); }
+  const vira = q > 0 && i < 3, s = Math.sin(a * PI / 180); metade(PC, vira ? i + 1 : i, false, vira ? .5 * (1 - lim(a / 90)) : 0); metade(PB, i, true, vira ? .5 * lim((a - 40) / 140) : 0);
   const fr = vira && a < 90, ve = vira && a >= 90; est(PF, 'visibility', fr ? '' : 'hidden'); est(PV, 'visibility', ve ? '' : 'hidden');
   if (fr) { metade(PF, i, false, .42 * s); est(PF, 'transform', `rotateX(${-a.toFixed(2)}deg)`); } if (ve) { metade(PV, i + 1, true, .3 * s); est(PV, 'transform', `rotateX(${(180 - a).toFixed(2)}deg)`); }
   est(DOB, 'opacity', (tr(p, .0, .03) * (1 - tr(p, .975, 1))).toFixed(3));
@@ -236,10 +236,10 @@ const CENAS = { trem: cenaTrem, danca: cenaDanca, aparelho: cenaAparelho, skate:
 const ANTES = { skate: p => sec.aparelho.p > .83, radio: () => sec.skate.p > .89 }, NIVEL = { skate: 10, radio: 11, noite: 12, muro: 13 };
 for (const [k, n] of Object.entries(NIVEL)) sec[k].fundo.style.zIndex = n; for (const s of ordem) if (s.frente) s.frente.style.zIndex = 20;
 const TOPO = $('.topo'); let temaV = ''; function mudaTema() {
-  if (!atual) return; const p = atual.p, id = atual.id; let t = atual.el.dataset.tema, am = false; if (id === 'danca') t = p < .52 ? 'claro' : 'escuro'; if (id === 'aparelho') { t = p < .09 ? 'escuro' : ACABAMENTOS[ap.acab] && ACABAMENTOS[ap.acab].tinta === '#FFFFFF' ? 'escuro' : 'claro'; am = p > .07 && ap.acab === 'lixa'; if (p > .95) { t = 'escuro'; am = false; } } if (id === 'noite' && folhaV >= 4) t = 'claro'; if (id === 'trem' && p > .93) t = 'escuro'; if (id === 'muro') t = 'claro'; if (id === 'radio' && p > .88) t = 'escuro';
+  if (!atual) return; const p = atual.p, id = atual.id; let t = atual.el.dataset.tema, am = false; if (id === 'danca') t = p < .52 ? 'claro' : 'escuro'; if (id === 'aparelho') { t = p < .09 ? 'escuro' : ACABAMENTOS[ap.acab] && ACABAMENTOS[ap.acab].tinta === '#FFFFFF' ? 'escuro' : 'claro'; am = p > .07 && ap.acab === 'lixa'; if (p > .95) { t = 'escuro'; am = false; } } if (id === 'noite' && folhaV >= 3) t = 'claro'; if (id === 'trem' && p > .93) t = 'escuro'; if (id === 'muro') t = 'claro'; if (id === 'radio' && p > .88) t = 'escuro';
   const k = t + am; if (k !== temaV) { temaV = k; corpo.dataset.tema = t; corpo.toggleAttribute('data-amarelo', am); }
 }
-function videos(s, on) { for (const v of s.videos) { if (!v.src && Math.abs(meio - s.meio) < s.alt / 2 + H * 2.5) { v.preload = 'auto'; v.src = v.dataset.src; } let ok = on; if (on && s.id === 'noite') { const n = s.videos.indexOf(v) + 1; let i = 0; while (i < 4 && s.p >= VIRA[i][1]) i++; ok = n === i || n === i + 1; } if (calmo) ok = false; if (ok && v.paused && v.src) v.play().catch(() => { }); else if (!ok && !v.paused) v.pause(); } }
+function videos(s, on) { for (const v of s.videos) { if (!v.src && Math.abs(meio - s.meio) < s.alt / 2 + H * 2.5) { v.preload = 'auto'; v.src = v.dataset.src; } let ok = on; if (on && s.id === 'noite') { const n = s.videos.indexOf(v) + 1; let i = 0; while (i < 3 && s.p >= VIRA[i][1]) i++; ok = n === i || n === i + 1; } if (calmo) ok = false; if (ok && v.paused && v.src) v.play().catch(() => { }); else if (!ok && !v.paused) v.pause(); } }
 function quadro(dt) {
   relogio += dt; meio = y + H / 2; const fim = sec.muro.topo + sec.muro.alt - H;
   for (const s of ordem) { s.meio = s.topo + s.alt / 2; s.q = (y - s.topo) / (s.id === 'muro' ? s.alt - H : s.alt); s.p = lim(s.q); }

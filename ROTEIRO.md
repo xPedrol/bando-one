@@ -74,7 +74,7 @@ Nunca se movem: texto de leitura e botões.
 4. **Skate.** Pista vazia ao sol. A rolagem anda com o skatista e deixa ele congelado em cada pose: a foto de sequência das revistas. "A manobra inteira em uma só foto." pintado no concreto, atrás dele.
 5. **Rádio.** Parede azul, blusa amarela, boombox no ombro. "Som alto, sem caixa de som." atrás dela. A câmera entra no alto-falante até ficar preto.
 6. **Chuva.** O aparelho parado no asfalto molhado, em close. A câmera sobe devagar, os pingos caem em câmera lenta e a tela acende sob as gotas. "Resiste a queda e chuva." Cena renderizada no Blender (`ferramentas/chuva3d.py`), 48 quadros por formato de tela.
-7. **Encerramento.** Palhetas de relógio antigo em tela cheia. A cena da chuva dobra ao meio e cai; atrás dela vêm "Feito para a noite.", "a chuva." e "a rua.", cada folha com um filme e um dado. A última retoma a abertura e abre no muro.
+7. **Encerramento.** Palhetas de relógio antigo em tela cheia. A cena da chuva dobra ao meio e cai; atrás dela vêm "Feito para a noite." e "a rua.", cada folha com um filme e um dado. A última retoma a abertura e abre no muro.
    ```
    +------------+-----------------+
    | Feito para |                 |
