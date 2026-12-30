@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bando One, o celular feito para a rua</title>
+<meta name="description" content="Bando One: duas câmeras de 50 MP, bateria de 5.600 mAh e corpo resistente a queda e chuva. Veja o aparelho em 3D, por fora e por dentro, e reserve o seu.">
+<meta name="claude:search" content="Página de lançamento do Bando One, celular fictício com linguagem de cultura hip-hop dos Estados Unidos: metrô pichado, breaking, skate, boombox e muro. Tem o aparelho em 3D para girar, desmontar e trocar de acabamento.">
+<meta name="theme-color" content="#16110D">
+<meta property="og:title" content="Bando One"><meta property="og:description" content="O celular feito para a rua. Duas câmeras de 50 MP, 5.600 mAh, resistente a queda e chuva."><meta property="og:type" content="website"><meta property="og:image" content="https://xpedrol.github.io/bando-one/og.jpg"><meta property="og:url" content="https://xpedrol.github.io/bando-one/"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://xpedrol.github.io/bando-one/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E5A01C'/%3E%3Cpath d='M12 27h40v10H12z' fill='%231F1812'/%3E%3Ccircle cx='18' cy='32' r='14' fill='%231F1812'/%3E%3Ccircle cx='46' cy='32' r='14' fill='%231F1812'/%3E%3Ccircle cx='18' cy='32' r='6' fill='%23E5A01C'/%3E%3Ccircle cx='46' cy='32' r='6' fill='%23E5A01C'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/sedgwick.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script>setTimeout(function(){if(!window.__pronto)document.documentElement.classList.add('pronto','parado')},15000)</script>
+<script type="module" src="js/principal.js"></script>
+</head>
+<body data-tema="escuro">
+<a class="pula" href="#garantir">Ir para a reserva</a>
+<div class="carga" aria-hidden="true"><div class="carga-linha"><i></i></div></div>
+
+<div class="papel" aria-hidden="true"></div>
+<header class="topo">
+  <a class="logo" href="#trem" aria-label="Bando, voltar ao começo">Bando</a>
+  <nav aria-label="Principal"><a href="#aparelho">O aparelho</a><a class="botao pequeno" href="#garantir">Reservar o meu</a></nav>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div class="porta e"></div><div class="porta d"></div>
+
+<main>
+<section id="trem" data-len="200" data-tema="escuro" aria-label="Abertura">
+  <div class="fundo"><img class="reserva" src="cenas/tunel.webp" alt=""></div>
+  <div class="frente">
+    <div class="trem-1"><h1>O celular feito<br>para a rua.</h1><p>Bando One. Duas câmeras de 50&nbsp;MP, bateria para o dia todo e corpo resistente a queda e chuva.</p><a class="botao" href="#garantir">Reservar o meu</a></div>
+    <p class="trem-2 titulo">Grave em 4K.<br>Reveja na hora.</p>
+  </div>
+</section>
+
+<section id="danca" data-len="250" data-tema="claro" aria-labelledby="t-danca">
+  <div class="fundo"><canvas class="c-fundo"></canvas><h2 id="t-danca" class="titulo parede">O foco acompanha<br>cada movimento.</h2><canvas class="c-frente"></canvas></div>
+  <div class="frente"><p class="danca-2 titulo medio">Grave deitado ou em pé.<br>A imagem se ajusta.</p></div>
+</section>
+
+<section id="aparelho" data-len="290" data-tema="claro" aria-labelledby="t-ap">
+  <div class="fundo"><div class="cor"></div></div>
+  <div class="frente">
+    <div class="palco" tabindex="0" role="application" aria-label="Bando One em 3D. Use as setas para girar."></div>
+    <div class="ap-texto"><h2 id="t-ap" class="titulo">Conheça<br>por dentro.</h2><p class="dica">Role para desmontar. Arraste para girar.</p></div>
+    <div class="ap-acab" role="radiogroup" aria-label="Acabamento"></div>
+    <button class="botao escuro ap-abre" aria-pressed="false">Desmontar</button>
+    <div class="ap-pecas" aria-live="polite"><ul></ul><p></p></div>
+  </div>
+</section>
+
+<section id="skate" data-len="240" data-tema="escuro" aria-labelledby="t-sk">
+  <div class="fundo"><canvas class="c-fundo"></canvas><h2 id="t-sk" class="titulo chao">A manobra<br>inteira em<br>uma só foto.</h2><canvas class="c-frente"></canvas></div>
+  <div class="frente"><p class="sk-nota">O modo sequência registra 240 quadros por segundo e reúne as melhores poses em uma única imagem.</p></div>
+</section>
+
+<section id="radio" data-len="180" data-tema="claro" aria-labelledby="t-ra">
+  <div class="fundo"><div class="zoom"><canvas class="c-fundo"></canvas><h2 id="t-ra" class="titulo azul">Som alto, <br>sem caixa <br>de som.</h2><canvas class="c-frente"></canvas></div><i class="breu"></i></div>
+  <div class="frente"><p class="ra-nota">Dois alto-falantes estéreo com câmara própria. Resposta de graves a partir de 60&nbsp;Hz.</p></div>
+</section>
+
+<section id="chuva" data-len="200" data-tema="escuro" aria-labelledby="t-ch">
+  <div class="fundo"><canvas class="c-fundo" aria-hidden="true"></canvas><i class="breu"></i></div>
+  <div class="frente"><h2 id="t-ch" class="titulo ch-tit">Resiste a queda<br>e chuva.</h2><p class="ch-nota">Certificação IP68 contra água e poeira. Estrutura de alumínio testada em quedas de até dois metros sobre asfalto.</p></div>
+</section>
+
+<section id="noite" data-len="330" data-tema="escuro" aria-labelledby="t-no">
+  <div class="fundo">
+    <div class="palhetas" aria-hidden="true"><canvas class="pa-cima"></canvas><canvas class="pa-baixo"></canvas><canvas class="pa-frente"></canvas><canvas class="pa-verso"></canvas><i class="dobra"></i></div>
+    <div class="rolos" aria-hidden="true"><video muted loop playsinline preload="none" data-src="cenas/barbearia.mp4"></video><video muted loop playsinline preload="none" data-src="cenas/garagem.mp4"></video><video muted loop playsinline preload="none" data-src="cenas/quadra.mp4"></video><video muted loop playsinline preload="none" data-src="cenas/esquina.mp4"></video></div>
+    <div class="so-leitor"><h2 id="t-no">Onze horas de uso com uma carga.</h2><ul><li>19h, barbearia: bateria em 100%.</li><li>22h, garagem: 78% depois de duas horas de vídeo.</li><li>0h, quadra: 61% com vídeo noturno.</li><li>2h, esquina: 40% com mapa e música.</li><li>6h, fim do uso: 12%.</li></ul></div>
+  </div>
+</section>
+
+<section id="muro" data-len="260" data-tema="escuro" aria-labelledby="t-mu">
+  <div class="fundo"><canvas class="c-fundo"></canvas><h2 id="t-mu" class="titulo rolo">Guarde tudo<br>em até 1&nbsp;TB.</h2><div class="spray" aria-hidden="true"></div><canvas class="c-frente"></canvas></div>
+</section>
+
+<section id="garantir" class="fluxo" data-tema="claro" aria-labelledby="t-ga">
+  <div class="ga-foto" data-palco="garantir"></div>
+  <form class="ga-form" novalidate>
+    <h2 id="t-ga" class="titulo">Escolha<br>o seu.</h2>
+    <p class="ga-sub">Tela OLED de 6,5 polegadas, duas câmeras de 50&nbsp;MP, bateria de 5.600&nbsp;mAh e certificação IP68.</p>
+    <fieldset><legend>Acabamento</legend><div class="op acab"></div></fieldset>
+    <fieldset><legend>Memória</legend><div class="op mem">
+      <label><input type="radio" name="mem" value="256 GB" data-preco="4290" checked><span>256 GB</span></label>
+      <label><input type="radio" name="mem" value="512 GB" data-preco="4790"><span>512 GB</span></label>
+      <label><input type="radio" name="mem" value="1 TB" data-preco="5490"><span>1 TB</span></label></div></fieldset>
+    <div class="ga-fim"><p class="preco"><b>R$ 4.290</b><span>ou 12 vezes de R$ 357,50</span></p><button class="botao grande" type="submit">Reservar o meu</button></div>
+    <p class="aviso" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p class="logo" aria-hidden="true">Bando</p>
+  <p>O Bando One é um aparelho fictício, criado para esta página. Preços e números são inventados e nada é vendido ou enviado.</p>
+  <p>Filmes do Mixkit, licença livre. Letras Libre Franklin, Besley e Sedgwick Ave Display, licença OFL. Pintura do vagão e aparelho feitos para o projeto.</p>
+  <a href="#trem">Voltar ao início</a>
+</footer>
+</body>
+</html>
