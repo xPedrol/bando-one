@@ -24,7 +24,7 @@ Abre em http://localhost:5198. Não tem build: é HTML, CSS e módulos JavaScrip
 
 ## Créditos
 
-Filmes do [Mixkit](https://mixkit.co), todos com a Mixkit Stock Video Free License: 4431 (metrô), 449 (dança), 1370 (skate), 453 (rádio), 4331 (chuva), 40622 (barbearia), 40370 (garagem), 51304 (quadra), 4332 (Times Square), 326 (muro).
+Filmes do [Mixkit](https://mixkit.co), todos com a Mixkit Stock Video Free License: 4431 (metrô), 449 (dança), 1370 (skate), 453 (rádio), 4331 (chuva), 40622 (barbearia), 51304 (quadra), 4332 (Times Square), 326 (muro).
 
 Letras Libre Franklin, Besley e Sedgwick Ave Display, licença OFL (em `fontes/`). three.js e Lenis, licença MIT.
 

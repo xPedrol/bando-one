@@ -35,7 +35,7 @@ Peso de corpo: demora a sair, para de uma vez. `cubic-bezier(.65,0,.1,1)`, 0,7 a
 2. Frase atrás de quem passa (recorte de pessoa por quadro).
 3. Sequência: a mesma pessoa congelada em várias poses, como em revista de skate.
 4. Porta de metrô, lente e folha de relógio como transições.
-5. Relógio de palhetas em tela cheia (bateria).
+5. Relógio de palhetas em tela cheia (encerramento).
 Nunca se movem: texto de leitura e botões.
 
 **Tecnologia:** filmes livres recortados quadro a quadro, com a frase entre fundo e pessoa. O aparelho é 3D em tempo real (three.js), modelado por código no Blender. Um canvas só, usado em cinco seções.
@@ -74,13 +74,13 @@ Nunca se movem: texto de leitura e botões.
 4. **Skate.** Pista vazia ao sol. A rolagem anda com o skatista e deixa ele congelado em cada pose: a foto de sequência das revistas. "A manobra inteira em uma só foto." pintado no concreto, atrás dele.
 5. **Rádio.** Parede azul, blusa amarela, boombox no ombro. "Som alto, sem caixa de som." atrás dela. A câmera entra no alto-falante até ficar preto.
 6. **Chuva.** O aparelho parado no asfalto molhado, em close. A câmera sobe devagar, os pingos caem em câmera lenta e a tela acende sob as gotas. "Resiste a queda e chuva." Cena renderizada no Blender (`ferramentas/chuva3d.py`), 48 quadros por formato de tela.
-7. **Bateria.** Relógio de palhetas em tela cheia. A própria cena da chuva dobra ao meio e cai; atrás dela vêm 19:00, 22:00, 00:00, 02:00 e 06:00, cada folha com a hora, o lugar filmado e a carga. A última folha abre no muro.
+7. **Encerramento.** Palhetas de relógio antigo em tela cheia. A cena da chuva dobra ao meio e cai; atrás dela vêm "Feito para a noite.", "a chuva." e "a rua.", cada folha com um filme e um dado. A última retoma a abertura e abre no muro.
    ```
    +------------+-----------------+
-   | 11 horas   |                 |
-   |  22:00     |    [garagem]    |
+   | Feito para |                 |
+   |  a noite.  |    [quadra]     |
    |============|=================|  <- dobra
-   |  78%       |                 |
+   |  onze horas|                 |
    +------------+-----------------+
    ```
 8. **Muro.** Muro coberto de letra. A moça passa de skate e, atrás dela, o rolo cobre tudo de cinza. "Guarde tudo em até 1 TB." No cinza, a mão escreve "Bando".
